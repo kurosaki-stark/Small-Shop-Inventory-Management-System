@@ -76,9 +76,9 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
         'NAME': 'small_shop_inventory',
-        'USER' : 'root@localhost',
+        'USER' : 'root',
         'PASSWORD':'MySQL@2026',
         'HOST': 'localhost',
         'PORT':'3306',

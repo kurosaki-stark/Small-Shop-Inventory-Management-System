@@ -69,7 +69,10 @@ class Sale(models.Model):
         null=True, blank=True, related_name='sales'
     )
     total_amount = models.DecimalField(
-        max_digits=12, decimal_places=2, default=0
+        max_digits=12,
+        decimal_places=2,
+        default=0,
+        validators=[MinValueValidator(0)]
     )
     status = models.CharField(
         max_length=10, choices=Status.choices,
@@ -91,8 +94,11 @@ class SaleItem(models.Model):
     quantity = models.PositiveIntegerField(
         validators=[MinValueValidator(1)]
     )
-    unit_price = models.DecimalField(max_digits=10, decimal_places=2)
-
+    unit_price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        validators=[MinValueValidator(0)]
+    )
     @property
     def subtotal(self):
         return self.quantity * self.unit_price
@@ -124,6 +130,13 @@ class StockMovement(models.Model):
     )
     quantity = models.PositiveIntegerField(
         validators=[MinValueValidator(1)]
+    )
+    sale = models.ForeignKey(
+        Sale,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name='stock_movements'
     )
     note = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

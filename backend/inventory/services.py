@@ -7,7 +7,7 @@ from .models import Product, StockMovement
 
 @transaction.atomic
 def record_stock_movement(
-    *, product_id, movement_type, quantity, note=""
+    *, product_id, movement_type, quantity, note="", sale_id=None
 ):
     if quantity <= 0:
         raise ValidationError("Quantity must be greater than zero.")
@@ -39,6 +39,7 @@ def record_stock_movement(
         product=product,
         movement_type=movement_type,
         quantity=quantity,
+        sale_id=sale_id,
         note=note,
     )
 
