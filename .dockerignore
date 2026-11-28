@@ -1,0 +1,6 @@
+.venv/
+.git/
+**/__pycache__/
+**/*.pyc
+backend/db.sqlite3
+backend/small_shop_inventory

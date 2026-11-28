@@ -1,0 +1,17 @@
+
+services:
+  web:
+    image: small-shop-inventory:latest
+    container_name: small-shop-inventory
+    ports:
+      - "8000:8000"
+    environment:
+      DJANGO_DEBUG: "True"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
+      DB_HOST: "host.docker.internal"
+      DB_PORT: "3306"
+      DB_NAME: "small_shop_inventory"
+      DB_USER: "root"
+    env_file:
+      - .env
+    restart: unless-stopped

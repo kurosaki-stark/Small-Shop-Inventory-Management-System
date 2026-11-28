@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,12 +21,21 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-66d@qwbfy$5u7tltvd9h7wn93tdscanajq042ik_&j=9))9op_'
+SECRET_KEY = os.environ.get(
+    "DJANGO_SECRET_KEY",
+    "django-insecure-local-development-only"
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
 
-ALLOWED_HOSTS = []
+DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() in (
+    "true", "1", "yes"
+)
+
+ALLOWED_HOSTS = os.environ.get(
+    "DJANGO_ALLOWED_HOSTS",
+    "localhost,127.0.0.1,host.docker.internal"
+).split(",")
 
 
 # Application definition
@@ -77,11 +87,21 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'small_shop_inventory',
-        'USER' : 'root',
-        'PASSWORD':'MySQL@2026',
-        'HOST': 'localhost',
-        'PORT':'3306',
+        'NAME': os.environ.get(
+            'DB_NAME', 'small_shop_inventory'
+        ),
+        'USER': os.environ.get(
+            'DB_USER', 'root'
+        ),
+        'PASSWORD': os.environ.get(
+            'DB_PASSWORD', ''
+        ),
+        'HOST': os.environ.get(
+            'DB_HOST', 'localhost'
+        ),
+        'PORT': os.environ.get(
+            'DB_PORT', '3306'
+        ),
     }
 }
 
