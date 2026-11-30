@@ -1,3 +1,4 @@
+
 from django.core.exceptions import ValidationError as DjangoValidationError
 
 from rest_framework import mixins, serializers, status, viewsets
@@ -25,16 +26,19 @@ from .serializers import (
 )
 from .services import record_stock_movement
 from .sales_service import create_sale, cancel_sale
+from .permissions import IsAdminOrStaff, IsAdminOrReadOnly
 
 
 class CategoryViewSet(viewsets.ModelViewSet):
     queryset = Category.objects.all().order_by("id")
     serializer_class = CategorySerializer
+    permission_classes = [IsAdminOrReadOnly]
 
 
 class SupplierViewSet(viewsets.ModelViewSet):
     queryset = Supplier.objects.all().order_by("id")
     serializer_class = SupplierSerializer
+    permission_classes = [IsAdminOrReadOnly]
 
 
 class ProductViewSet(viewsets.ModelViewSet):
@@ -42,11 +46,13 @@ class ProductViewSet(viewsets.ModelViewSet):
         "category", "supplier"
     ).order_by("id")
     serializer_class = ProductSerializer
+    permission_classes = [IsAdminOrReadOnly]
 
 
 class CustomerViewSet(viewsets.ModelViewSet):
     queryset = Customer.objects.all().order_by("id")
     serializer_class = CustomerSerializer
+    permission_classes = [IsAdminOrReadOnly]
 
 
 class SaleViewSet(
@@ -55,6 +61,7 @@ class SaleViewSet(
     viewsets.GenericViewSet,
 ):
     serializer_class = SaleSerializer
+    permission_classes = [IsAdminOrStaff]
 
     def get_queryset(self):
         return (
@@ -97,6 +104,7 @@ class StockMovementViewSet(
     viewsets.GenericViewSet,
 ):
     serializer_class = StockMovementSerializer
+    permission_classes = [IsAdminOrStaff]
 
     def get_queryset(self):
         return (
